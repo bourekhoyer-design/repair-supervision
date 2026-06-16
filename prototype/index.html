@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>维修审批与施工监督系统</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <meta name="theme-color" content="#1967d2" />
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand">
+          <div class="brand-mark">修</div>
+          <div>
+            <strong>维修审批</strong>
+            <span>施工监督系统</span>
+          </div>
+        </div>
+        <nav class="nav-group">
+          <p>维修管理</p>
+          <button class="nav-item active" type="button">维修案件</button>
+          <button class="nav-item" type="button">待我审批 <span>5</span></button>
+          <button class="nav-item" type="button">施工中</button>
+          <button class="nav-item" type="button">待验收</button>
+          <button class="nav-item" type="button">已归档</button>
+        </nav>
+        <nav class="nav-group">
+          <p>执行监督</p>
+          <button class="nav-item active-soft" type="button">执行面板</button>
+          <button class="nav-item" type="button">任务书管理</button>
+          <button class="nav-item" type="button">检查记录</button>
+          <button class="nav-item" type="button">隐蔽工程照片</button>
+          <button class="nav-item" type="button">材料台账</button>
+        </nav>
+        <nav class="nav-group">
+          <p>统计分析</p>
+          <button class="nav-item" type="button">项目看板</button>
+          <button class="nav-item" type="button">质量分析</button>
+          <button class="nav-item" type="button">风险统计</button>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <button class="menu-button" type="button" aria-label="展开导航">☰</button>
+            <span class="breadcrumb">维修案件 / 执行面板</span>
+          </div>
+          <div class="top-actions">
+            <button class="ghost-button" type="button" id="downloadBookBtn">下载任务书</button>
+            <button class="ghost-button" type="button" id="printBtn">打印</button>
+            <button class="primary-button" type="button" id="acceptanceBtn">生成验收单</button>
+          </div>
+        </header>
+
+        <section class="case-summary">
+          <img class="case-photo" src="assets/residential-case.svg" alt="锦绣花园小区外立面" />
+          <div class="case-copy">
+            <div class="status-row">
+              <span class="pill success">施工中</span>
+              <span class="case-id">WX-202405-0032</span>
+            </div>
+            <h1>锦绣花园小区 3 号楼屋面防水维修工程</h1>
+            <dl class="case-meta">
+              <div><dt>报修时间</dt><dd>2024-05-10 09:15</dd></div>
+              <div><dt>位置</dt><dd>3号楼屋面</dd></div>
+              <div><dt>问题描述</dt><dd>屋面防水老化渗漏，雨天多处渗水</dd></div>
+              <div><dt>当前阶段</dt><dd id="currentStageText">材料与过程核验</dd></div>
+            </dl>
+          </div>
+          <div class="selected-plan">
+            <span class="section-eyebrow">已选维修方案</span>
+            <strong id="activePlanName">最具性价比方案</strong>
+            <p id="activePlanDesc">SBS 卷材 + 节点增强 + 局部排水管更换</p>
+            <div class="plan-cost">
+              <span>合规报价</span>
+              <b id="activePlanCost">¥128,650</b>
+            </div>
+            <button class="link-button" type="button" id="regenerateBtn">重新生成任务书</button>
+          </div>
+        </section>
+
+        <section class="plan-strip" aria-label="AI维修方案选择">
+          <div class="strip-heading">
+            <span class="section-eyebrow">AI 推荐维修方案</span>
+            <strong>选择方案后自动生成监督与验收任务书</strong>
+          </div>
+          <div class="plan-options" id="planOptions"></div>
+        </section>
+
+        <section class="stage-panel">
+          <div class="stage-line" id="stageLine"></div>
+          <div class="task-code">
+            <span>任务书编号</span>
+            <strong>TS-202405-0032</strong>
+          </div>
+        </section>
+
+        <div class="content-grid">
+          <section class="task-panel">
+            <div class="panel-title">
+              <div>
+                <span class="section-eyebrow">施工监督与验收任务清单</span>
+                <h2>执行面板</h2>
+              </div>
+              <div class="tabs" id="taskTabs">
+                <button class="tab active" type="button" data-filter="all">全部</button>
+                <button class="tab" type="button" data-filter="pending">待完成</button>
+                <button class="tab" type="button" data-filter="active">进行中</button>
+                <button class="tab" type="button" data-filter="done">已完成</button>
+              </div>
+            </div>
+            <div class="blocking-banner" id="blockingBanner"></div>
+            <div id="taskGroups" class="task-groups"></div>
+            <footer class="task-footnote">
+              带“照片必传”或“阻塞”的任务未完成时，系统不允许进入下一施工节点或启用最终签名。
+            </footer>
+          </section>
+
+          <aside class="side-rail">
+            <section class="mobile-card">
+              <div class="phone-head">
+                <span>现场打卡</span>
+                <strong id="progressPercent">0%</strong>
+              </div>
+              <div class="progress-ring" aria-label="整体进度">
+                <svg viewBox="0 0 120 120" role="img">
+                  <circle cx="60" cy="60" r="48"></circle>
+                  <circle id="progressCircle" cx="60" cy="60" r="48"></circle>
+                </svg>
+                <div>
+                  <b id="progressCenter">0%</b>
+                  <span>整体进度</span>
+                </div>
+              </div>
+              <div class="field-actions">
+                <button class="primary-button full" type="button" id="quickPhotoBtn">拍摄隐蔽工程留底照片</button>
+                <button class="ghost-button full" type="button" id="materialBtn">扫码验材料</button>
+                <button class="ghost-button full" type="button" id="signatureOpenBtn">电子签名</button>
+              </div>
+              <p class="watermark-note">照片需包含时间地点水印，确保真实有效。</p>
+            </section>
+
+            <section class="risk-panel">
+              <h2>风险与质量提示</h2>
+              <div class="risk-box danger">
+                <strong>必办证件提醒</strong>
+                <p>动火作业前核对特种作业操作证，并确认灭火器到位。</p>
+                <p>高空作业高度超过 2m 时，检查安全带、安全绳和作业平台。</p>
+              </div>
+              <div class="risk-box warning">
+                <strong>安全检查重点</strong>
+                <ul>
+                  <li>临边防护到位，安全网完好</li>
+                  <li>材料堆放整齐，通道畅通</li>
+                  <li>雨天暂停屋面明火作业</li>
+                </ul>
+              </div>
+              <div class="risk-box info">
+                <strong>质量控制重点</strong>
+                <ul>
+                  <li>节点附加层必须单独拍照</li>
+                  <li>打压/闭水试验仪表读数需留档</li>
+                  <li>保护层分仓缝位置应合理</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="signature-panel">
+              <div class="panel-title compact">
+                <h2>电子签名状态</h2>
+                <span id="signatureStatus" class="pill warn">待签名</span>
+              </div>
+              <canvas id="signatureCanvas" width="520" height="180"></canvas>
+              <div class="signature-actions">
+                <button class="ghost-button" type="button" id="clearSignatureBtn">清除</button>
+                <button class="primary-button" type="button" id="saveSignatureBtn">确认签名</button>
+              </div>
+              <p id="signatureHint" class="hint">完成所有必填项后可签名。</p>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+
+    <dialog id="photoDialog" class="dialog">
+      <form method="dialog">
+        <div class="dialog-head">
+          <h2>上传现场照片</h2>
+          <button class="icon-close" value="cancel" aria-label="关闭">×</button>
+        </div>
+        <img src="assets/hidden-work.svg" alt="隐蔽工程管线照片" class="dialog-photo" />
+        <label class="field-label">
+          照片说明
+          <input id="photoRemark" value="封槽前管线走向、接头位置与压力表读数" />
+        </label>
+        <div class="watermark-preview">
+          <strong>时间地点水印</strong>
+          <span id="watermarkText"></span>
+        </div>
+        <menu class="dialog-actions">
+          <button class="ghost-button" value="cancel">取消</button>
+          <button class="primary-button" value="confirm" id="confirmPhotoBtn">模拟拍摄并上传</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <dialog id="acceptanceDialog" class="dialog wide">
+      <form method="dialog">
+        <div class="dialog-head">
+          <h2>维修工程验收单</h2>
+          <button class="icon-close" value="cancel" aria-label="关闭">×</button>
+        </div>
+        <div id="acceptanceDocument" class="acceptance-document"></div>
+        <menu class="dialog-actions">
+          <button class="ghost-button" value="cancel">关闭</button>
+          <button class="primary-button" value="confirm" id="exportAcceptanceBtn">导出PDF/打印</button>
+        </menu>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="src/app.js"></script>
+  </body>
+</html>

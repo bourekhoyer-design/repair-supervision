@@ -1,0 +1,18 @@
+{
+  "name": "维修审批与施工监督系统",
+  "short_name": "维修监督",
+  "description": "维修方案、施工监督、隐蔽工程拍照和最终验收闭环原型",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#1967d2",
+  "icons": [
+    {
+      "src": "assets/residential-case.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

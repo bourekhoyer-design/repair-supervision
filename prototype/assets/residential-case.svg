@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" role="img" aria-label="住宅小区维修案件">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dbeafe"/>
+      <stop offset="1" stop-color="#f8fafc"/>
+    </linearGradient>
+    <linearGradient id="tower" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#d7dee8"/>
+      <stop offset="1" stop-color="#a9b5c5"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="640" fill="url(#sky)"/>
+  <rect x="0" y="420" width="960" height="220" fill="#d7f0df"/>
+  <path d="M0 508c120-50 230-52 345-10 135 50 260 50 393 0 82-31 152-34 222-10v152H0z" fill="#8ccf9f"/>
+  <g transform="translate(140 82)">
+    <rect x="0" y="48" width="150" height="360" rx="8" fill="url(#tower)"/>
+    <rect x="180" y="0" width="170" height="410" rx="8" fill="url(#tower)"/>
+    <rect x="384" y="72" width="160" height="334" rx="8" fill="url(#tower)"/>
+    <g fill="#eef4ff">
+      <path d="M28 86h28v24H28zM82 86h28v24H82zM28 142h28v24H28zM82 142h28v24H82zM28 198h28v24H28zM82 198h28v24H82zM28 254h28v24H28zM82 254h28v24H82z"/>
+      <path d="M214 40h30v26h-30zM272 40h30v26h-30zM214 104h30v26h-30zM272 104h30v26h-30zM214 168h30v26h-30zM272 168h30v26h-30zM214 232h30v26h-30zM272 232h30v26h-30zM214 296h30v26h-30zM272 296h30v26h-30z"/>
+      <path d="M420 112h28v24h-28zM474 112h28v24h-28zM420 168h28v24h-28zM474 168h28v24h-28zM420 224h28v24h-28zM474 224h28v24h-28zM420 280h28v24h-28zM474 280h28v24h-28z"/>
+    </g>
+  </g>
+  <path d="M82 640c70-120 220-184 388-174 174 11 306 76 402 174z" fill="#eef2f7"/>
+  <path d="M248 640c58-78 146-116 260-111 111 5 196 45 256 111z" fill="#cbd5e1"/>
+  <g fill="#276749">
+    <circle cx="92" cy="414" r="54"/>
+    <rect x="82" y="414" width="20" height="110"/>
+    <circle cx="820" cy="410" r="62"/>
+    <rect x="810" y="410" width="22" height="126"/>
+  </g>
+</svg>
